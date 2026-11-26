@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1ca7c8"/>
+      <stop offset="55%" stop-color="#0d5b82"/>
+      <stop offset="100%" stop-color="#072c46"/>
+    </linearGradient>
+    <linearGradient id="fishBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd54f"/>
+      <stop offset="55%" stop-color="#ff8f00"/>
+      <stop offset="100%" stop-color="#e65100"/>
+    </linearGradient>
+    <linearGradient id="finGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4dd0e1"/>
+      <stop offset="100%" stop-color="#00acc1"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#water)"/>
+  <ellipse cx="256" cy="462" rx="220" ry="44" fill="#c79e63" opacity="0.55"/>
+  <circle cx="112" cy="126" r="18" fill="#ffffff" opacity="0.32"/>
+  <circle cx="138" cy="88" r="11" fill="#ffffff" opacity="0.45"/>
+  <circle cx="386" cy="134" r="14" fill="#ffffff" opacity="0.28"/>
+  <!-- Tail Fin -->
+  <path d="M150 264 C100 198, 72 212, 86 264 C72 316, 100 330, 150 264 Z" fill="url(#finGrad)" stroke="#053852" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Dorsal Fin -->
+  <path d="M212 192 C250 120, 316 128, 336 196 Z" fill="url(#finGrad)" stroke="#053852" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Bottom Fin -->
+  <path d="M236 330 C260 374, 304 374, 318 326 Z" fill="url(#finGrad)" stroke="#053852" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Body -->
+  <ellipse cx="282" cy="264" rx="134" ry="82" fill="url(#fishBody)" stroke="#053852" stroke-width="12"/>
+  <!-- Stripes -->
+  <path d="M250 186 C238 238, 238 290, 250 342" fill="none" stroke="#fff3cd" stroke-width="16" stroke-linecap="round" opacity="0.7"/>
+  <path d="M294 185 C284 238, 284 290, 294 343" fill="none" stroke="#fff3cd" stroke-width="14" stroke-linecap="round" opacity="0.55"/>
+  <!-- Eye -->
+  <circle cx="354" cy="244" r="24" fill="#ffffff" stroke="#053852" stroke-width="8"/>
+  <circle cx="360" cy="242" r="12" fill="#072235"/>
+  <circle cx="364" cy="236" r="4.5" fill="#ffffff"/>
+  <!-- Sparkle -->
+  <path d="M398 118 L406 140 L428 148 L406 156 L398 178 L390 156 L368 148 L390 140 Z" fill="#fff176"/>
+</svg>
