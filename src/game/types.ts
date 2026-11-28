@@ -180,6 +180,7 @@ export interface Customer {
 
 export interface FloatingToast {
   id: string;
+  eventType?: 'eat' | 'breed' | 'hatch' | 'sale' | 'magic' | 'death' | 'disease' | 'info';
   zone: TankZone | 'global';
   x: number;
   y: number;

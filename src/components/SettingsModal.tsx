@@ -1,16 +1,24 @@
 import React, { useState } from 'react';
 import {
+  BookOpen,
   Bug,
   Check,
   Clock,
   Copy,
   Download,
+  Droplets,
+  Heart,
+  HelpCircle,
   Lightbulb,
   Lock,
   Mic,
+  Pill,
   RotateCcw,
   ShieldCheck,
+  Sparkles,
+  Store,
   Trash2,
+  Utensils,
   Volume2,
   VolumeX,
   X,
@@ -25,6 +33,7 @@ import {
   saveFeedbackReport,
 } from '../game/storage';
 import type { FeedbackReport, GameState } from '../game/types';
+import { GameIcon, type GameIconName } from './GameIcon';
 
 interface SettingsModalProps {
   open: boolean;
@@ -36,21 +45,21 @@ interface SettingsModalProps {
   onResetGame: () => void;
 }
 
-const BUG_OPTIONS = [
-  { id: 'stuck', icon: '🧊', label: 'Something froze or got stuck' },
-  { id: 'fish', icon: '🐟', label: 'A fish acted weird' },
-  { id: 'button', icon: '🔘', label: 'A button did not work' },
-  { id: 'look', icon: '🎨', label: 'Something looked strange' },
+const BUG_OPTIONS: Array<{ id: string; icon: GameIconName; label: string }> = [
+  { id: 'stuck', icon: 'bugFrozen', label: 'Something froze or got stuck' },
+  { id: 'fish', icon: 'fish', label: 'A fish acted weird' },
+  { id: 'button', icon: 'bugButton', label: 'A button did not work' },
+  { id: 'look', icon: 'bugLook', label: 'Something looked strange' },
 ];
 
-const DOING_OPTIONS = [
-  { id: 'feeding', icon: '🌿', label: 'Feeding fish' },
-  { id: 'breeding', icon: '💖', label: 'Breeding in Iso Box' },
-  { id: 'selling', icon: '💰', label: 'Selling in Shop' },
-  { id: 'shopping', icon: '🧪', label: 'Buying upgrades' },
+const DOING_OPTIONS: Array<{ id: string; icon: GameIconName; label: string }> = [
+  { id: 'feeding', icon: 'nutritiousFood', label: 'Feeding fish' },
+  { id: 'breeding', icon: 'fertilityDrops', label: 'Breeding in Iso Box' },
+  { id: 'selling', icon: 'coins', label: 'Selling in Shop' },
+  { id: 'shopping', icon: 'fungalMed', label: 'Buying upgrades' },
 ];
 
-type SettingsSection = 'general' | 'feedback' | 'parent';
+type SettingsSection = 'howto' | 'general' | 'feedback' | 'parent';
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
   open,
@@ -244,6 +253,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           <button
             type="button"
             role="tab"
+            aria-selected={section === 'howto'}
+            className={`settings-tab ${section === 'howto' ? 'active' : ''}`}
+            onClick={() => setSection('howto')}
+          >
+            <HelpCircle size={13} /> How to Play
+          </button>
+          <button
+            type="button"
+            role="tab"
             aria-selected={section === 'feedback'}
             className={`settings-tab ${section === 'feedback' ? 'active' : ''}`}
             onClick={() => setSection('feedback')}
@@ -262,6 +280,148 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         </div>
 
         <div className="settings-body">
+          {section === 'howto' && (
+            <div className="settings-stack howto-guide">
+              <div className="howto-intro">
+                <strong>Welcome to Pocket Reef!</strong>
+                <p>
+                  Raise colorful fish, cross-breed rare species, discover all{' '}
+                  <strong>441 hybrids</strong> and <strong>7 Magic Fish</strong>, and run your own
+                  aquarium shop.
+                </p>
+              </div>
+
+              <div className="howto-card">
+                <div className="howto-title">
+                  <Utensils size={15} color="#fbbf24" />
+                  <strong>1. Feeding &amp; Inspecting Fish</strong>
+                </div>
+                <ul>
+                  <li>
+                    <strong>Drop Food:</strong> Tap anywhere in the water or press{' '}
+                    <strong>Feed</strong>. Hungry fish swim straight to the flakes.
+                  </li>
+                  <li>
+                    <strong>Food Types:</strong> <em>Basic</em> food is always free. Buy{' '}
+                    <em>Nutritious Flakes</em> (+HP) or <em>Miracle Food</em> (full belly + fry
+                    growth boost) in <strong>Lab &amp; Shop</strong>.
+                  </li>
+                  <li>
+                    <strong>Fish Inspector:</strong> Tap any fish to see its HP, Fullness, Life
+                    Stage (Fry, Adult, Elderly), dominant &amp; hidden recessive genes, and quick
+                    move/sell buttons.
+                  </li>
+                </ul>
+              </div>
+
+              <div className="howto-card">
+                <div className="howto-title">
+                  <Heart size={15} color="#f472b6" />
+                  <strong>2. Breeding &amp; Genetics (Isolation Box)</strong>
+                </div>
+                <ul>
+                  <li>
+                    <strong>Start Breeding:</strong> Drag <strong>2 healthy Adults</strong> into the{' '}
+                    <strong>Isolation Box</strong> at the top of Tank 1 or 2 (or tap a fish →{' '}
+                    <strong>Iso Box</strong>).
+                  </li>
+                  <li>
+                    <strong>Eggs &amp; Fry:</strong> Once paired, one fish turns rosy and drops eggs
+                    in your main tank, which hatch into baby fry.
+                  </li>
+                  <li>
+                    <strong>Breeding Recipes:</strong> Check <strong>Fishpedia → 441 Matrix</strong>{' '}
+                    to see exact parent combos for higher-tier fins and species. Avoid breeding two
+                    fish with identical genes, or babies may be <em>Inbred</em> with lower starting
+                    HP.
+                  </li>
+                </ul>
+              </div>
+
+              <div className="howto-card">
+                <div className="howto-title">
+                  <Sparkles size={15} color="#fde047" />
+                  <strong>3. The 7 Magic Fish</strong>
+                </div>
+                <p>
+                  Seven special Fin + Body combinations unlock <strong>Magic Fish</strong> that give
+                  permanent tank-wide powers (faster breeding, slower hunger, auto-healing Ich or
+                  Fungal, faster fry growth, more mutations, and passive coins). Check{' '}
+                  <strong>Fishpedia → 7 Magic Fish</strong> for clues!
+                </p>
+              </div>
+
+              <div className="howto-card">
+                <div className="howto-title">
+                  <Droplets size={15} color="#38bdf8" />
+                  <strong>4. Water, Tiers &amp; Sickness</strong>
+                </div>
+                <ul>
+                  <li>
+                    <strong>Clean Water:</strong> Tap the <strong>Water %</strong> pill in the
+                    top-left whenever water gets murky to refresh it to 100%.
+                  </li>
+                  <li>
+                    <strong>Tier Limits:</strong> Starter water (Environment Lv 1) safely supports{' '}
+                    <strong>Tiers 1–3</strong>. Upgrade <strong>Environment Research</strong> in{' '}
+                    <strong>Lab &amp; Shop</strong> before keeping Tier 4–7 fish!
+                  </li>
+                  <li>
+                    <strong>Curing Sickness:</strong>{' '}
+                    <Pill size={12} style={{ verticalAlign: 'middle' }} /> White spots ={' '}
+                    <em>Ich</em>; fuzzy patches = <em>Fungal</em> (contagious!). Tap the red{' '}
+                    <strong>Sick · Cure</strong> pill or move sick fish to the Iso Box. Always{' '}
+                    <strong>Scoop</strong> dead fish quickly so they don&apos;t foul the water.
+                  </li>
+                </ul>
+              </div>
+
+              <div className="howto-card">
+                <div className="howto-title">
+                  <Store size={15} color="#5eead4" />
+                  <strong>5. Sell Shop &amp; Lab Upgrades</strong>
+                </div>
+                <ul>
+                  <li>
+                    <strong>Sell Fish:</strong> Tap an adult fish → <strong>Sell</strong> to move it
+                    to your <strong>Sell Shop</strong>. Customers browse behind the glass and tell
+                    you if the price is Fair or Too Expensive (adjust with <code>-5</code> /{' '}
+                    <code>Fair</code> / <code>+5</code>).
+                  </li>
+                  <li>
+                    <strong>Upgrades:</strong> Buy <strong>Aeration</strong> (keeps water clean
+                    longer), <strong>Heater &amp; Lighting</strong> (more mutations &amp; shop
+                    appeal), <strong>Tank 2</strong>, and <strong>Decorations</strong> to attract
+                    more buyers.
+                  </li>
+                </ul>
+              </div>
+
+              <div className="howto-card">
+                <div className="howto-title">
+                  <BookOpen size={15} color="#93c5fd" />
+                  <strong>6. Speed, Saving &amp; Auto-Pause</strong>
+                </div>
+                <ul>
+                  <li>
+                    <strong>Speed Controls:</strong> Switch between <strong>Pause</strong>,{' '}
+                    <strong>1×</strong>, <strong>2×</strong>, and <strong>4×</strong> in the top
+                    bar anytime.
+                  </li>
+                  <li>
+                    <strong>Auto-Pause When Away:</strong> Your reef automatically pauses whenever
+                    you close the game, switch apps/tabs, or open Settings — so fish never get
+                    hungry while you&apos;re not playing!
+                  </li>
+                  <li>
+                    <strong>Backup Save:</strong> Use <strong>General → Copy Save Code</strong> to
+                    back up or move your aquarium to another device.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          )}
+
           {section === 'general' && (
             <div className="settings-stack">
               <div className="setting-row">
@@ -291,7 +451,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <div className="setting-row">
                 <div>
                   <strong>Offline Progress</strong>
-                  <p>Advance fish growth and shop sales gently while away.</p>
+                  <p>
+                    Off by default — your reef pauses automatically when you leave the game so fish
+                    don&apos;t get hungry while away.
+                  </p>
                 </div>
                 <button
                   type="button"
@@ -404,7 +567,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           className={`kid-choice ${bugCategory === opt.label ? 'selected' : ''}`}
                           onClick={() => setBugCategory(opt.label)}
                         >
-                          <span className="kid-emoji">{opt.icon}</span>
+                          <span className="kid-emoji">
+                            <GameIcon name={opt.icon} size={18} />
+                          </span>
                           <span>{opt.label}</span>
                         </button>
                       ))}
@@ -421,7 +586,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           className={`kid-choice ${activityContext === opt.label ? 'selected' : ''}`}
                           onClick={() => setActivityContext(opt.label)}
                         >
-                          <span className="kid-emoji">{opt.icon}</span>
+                          <span className="kid-emoji">
+                            <GameIcon name={opt.icon} size={18} />
+                          </span>
                           <span>{opt.label}</span>
                         </button>
                       ))}

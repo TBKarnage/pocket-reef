@@ -84,11 +84,15 @@ export const App: React.FC = () => {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [toasts, setToasts] = useState<FloatingToast[]>([]);
 
+  const settingsOpenRef = useRef(settingsOpen);
+  settingsOpenRef.current = settingsOpen;
+
   const pushToastsFromEvents = useCallback((events: SimEvent[]) => {
     if (events.length === 0) return;
     const now = Date.now();
     const created: FloatingToast[] = events.map((ev) => ({
       id: nextId('toast'),
+      eventType: ev.type,
       zone: ev.zone,
       x: ev.x,
       y: ev.y,
@@ -121,26 +125,40 @@ export const App: React.FC = () => {
     return () => window.clearInterval(timer);
   }, [toasts.length]);
 
-  // 60fps smooth fish physics loop (mutates coordinates on stateRef for fluid animation)
+  // 60fps smooth fish physics loop (pauses automatically when app is hidden/backgrounded)
   useEffect(() => {
     let rafId = 0;
     let lastTs = performance.now();
+    const onVisibility = () => {
+      if (!document.hidden) {
+        lastTs = performance.now();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
     const tick = (now: number) => {
-      const dt = Math.min(0.06, (now - lastTs) / 1000);
-      lastTs = now;
-      const physicsEvents = stepPhysics(stateRef.current, dt);
-      if (physicsEvents.length > 0) {
-        pushToastsFromEvents(physicsEvents);
+      if (!document.hidden && !settingsOpenRef.current) {
+        const dt = Math.min(0.06, (now - lastTs) / 1000);
+        lastTs = now;
+        const physicsEvents = stepPhysics(stateRef.current, dt);
+        if (physicsEvents.length > 0) {
+          pushToastsFromEvents(physicsEvents);
+        }
+      } else {
+        lastTs = now;
       }
       rafId = window.requestAnimationFrame(tick);
     };
     rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.cancelAnimationFrame(rafId);
+    };
   }, [pushToastsFromEvents]);
 
-  // 1Hz core simulation tick (aging, hunger, health, water, breeding, eggs, customers)
+  // 1Hz core simulation tick (only runs while player is actively in the game & unpaused)
   useEffect(() => {
     const interval = window.setInterval(() => {
+      if (document.hidden || settingsOpenRef.current) return;
       const curr = stateRef.current;
       if (curr.speed === 0) return;
       const { state: nextState, events } = stepSimulation(curr, 1 * curr.speed);
@@ -257,7 +275,7 @@ export const App: React.FC = () => {
         zone: tankKey,
         x: 0.5,
         y: 0.3,
-        text: '💧 Water Refreshed 100%!',
+        text: 'Water Refreshed 100%!',
         color: '#80deea',
       },
     ]);

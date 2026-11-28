@@ -1,4 +1,10 @@
-import { APP_DEFAULT_SETTINGS, APP_NAME, APP_VERSION, type AppSettings } from '../config/appDefaults';
+import {
+  APP_DEFAULT_SETTINGS,
+  APP_NAME,
+  APP_VERSION,
+  SETTINGS_SCHEMA_VERSION,
+  type AppSettings,
+} from '../config/appDefaults';
 import type { FeedbackReport, GameState } from './types';
 
 const SAVE_KEY = 'pocket_reef_save_v1';
@@ -90,13 +96,22 @@ export function loadSettings(): AppSettings {
   if (!raw) return { ...APP_DEFAULT_SETTINGS };
   try {
     const parsed = JSON.parse(raw) as Partial<AppSettings>;
-    return {
+    const needsV2Migration = (parsed.settingsVersion ?? 1) < SETTINGS_SCHEMA_VERSION;
+    const migrated: AppSettings = {
       ...APP_DEFAULT_SETTINGS,
       ...parsed,
+      settingsVersion: SETTINGS_SCHEMA_VERSION,
+      offlineProgressEnabled: needsV2Migration
+        ? false
+        : Boolean(parsed.offlineProgressEnabled),
       parentPin: parsed.parentPin && parsed.parentPin.length >= 4
         ? parsed.parentPin
         : APP_DEFAULT_SETTINGS.parentPin,
     };
+    if (needsV2Migration) {
+      safeSetItem(SETTINGS_KEY, JSON.stringify(migrated));
+    }
+    return migrated;
   } catch {
     return { ...APP_DEFAULT_SETTINGS };
   }

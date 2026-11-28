@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { APP_DEFAULT_SETTINGS } from '../config/appDefaults';
 import { breedPair, computeFishBaseValue, evaluateCustomerOffer } from './genetics';
 import { FINS_LIST, MAGIC_FISH_LIST, SPECIES_LIST, getMagicFishForCombo } from './geneticsData';
 import { getMaxSurvivableTier } from './shopData';
@@ -213,5 +214,23 @@ describe('Pocket Reef Simulation, Isolation Box, Environment Gate & Retail Shop'
     expect(decoded).not.toBeNull();
     expect(decoded?.hardware.tank2Unlocked).toBe(true);
     expect(decoded?.discoveredMagicFish).toContain('fertility');
+  });
+
+  it('defaults offlineProgressEnabled to false and keeps disease incidence low in clean water', () => {
+    expect(APP_DEFAULT_SETTINGS.offlineProgressEnabled).toBe(false);
+
+    const rng = makeSeededRng(777);
+    let state = createInitialState(1000, rng);
+    let sickEvents = 0;
+    for (let i = 0; i < 600; i++) {
+      state.waterQuality.tank1 = 95;
+      for (const f of state.fish) {
+        f.hunger = 15;
+      }
+      const res = stepSimulation(state, 1, rng);
+      state = res.state;
+      sickEvents += res.events.filter((e) => e.type === 'disease').length;
+    }
+    expect(sickEvents).toBeLessThanOrEqual(1);
   });
 });

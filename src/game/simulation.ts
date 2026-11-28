@@ -132,13 +132,13 @@ export function registerDiscovery(
   const magic = getMagicFishForCombo(finId, speciesId);
   if (magic && !state.discoveredMagicFish.includes(magic.id)) {
     state.discoveredMagicFish.push(magic.id);
-    state.bannerMessage = `✨ Discovered ${magic.title} (${getFishFullName(finId, speciesId)})! ${magic.buffDescription}`;
+    state.bannerMessage = `Discovered ${magic.title} (${getFishFullName(finId, speciesId)})! ${magic.buffDescription}`;
     events?.push({
       type: 'magic',
       zone,
       x,
       y,
-      text: `✨ ${magic.title}!`,
+      text: `${magic.title}!`,
       color: '#ffe57f',
     });
   }
@@ -344,7 +344,7 @@ export function tryBreedInIsolation(state: GameState, events: SimEvent[], rng: R
     zone: 'iso',
     x: (parentA.x + parentB.x) * 0.5,
     y: (parentA.y + parentB.y) * 0.5,
-    text: '💖 Expecting Eggs!',
+    text: 'Expecting Eggs!',
     color: '#ff80ab',
   });
   return true;
@@ -434,7 +434,7 @@ export function stepSimulation(
     const deadCount = state.fish.filter(
       (f) => f.dead && getZoneWaterKey(f.zone, f.isoReturnTank) === tk,
     ).length;
-    const wasteRate = (livingCount * 0.014 + deadCount * 0.28) * aerationFactor;
+    const wasteRate = (livingCount * 0.009 + deadCount * 0.24) * aerationFactor;
     const naturalRecovery = livingCount === 0 && deadCount === 0 ? 0.3 : 0;
     state.waterQuality[tk] = Math.max(
       15,
@@ -498,11 +498,11 @@ export function stepSimulation(
       healthDelta -= ((45 - waterQ) / 45) * 0.9;
     }
 
-    // Disease drain
+    // Disease drain (gentle enough for players to spot and cure)
     if (fish.disease === 'ich') {
-      healthDelta -= 0.48;
+      healthDelta -= 0.25;
     } else if (fish.disease === 'fungal') {
-      healthDelta -= 0.92;
+      healthDelta -= 0.48;
     }
 
     // Magic Fish of Curing regenerates health & clears Ich
@@ -526,24 +526,24 @@ export function stepSimulation(
       healthDelta -= decayRate;
     }
 
-    // Spontaneous disease & fungal contagion
+    // Spontaneous disease & fungal contagion (toned down so sickness is occasional)
     if (fish.disease === 'none') {
       const diseaseRiskScale = Math.max(0.18, 1 - state.hardware.aeration * 0.25);
-      const waterStress = waterQ < 55 ? 2.4 : 1;
-      if (!hasCuring && rng() < 0.00055 * diseaseRiskScale * waterStress * dtSimSeconds) {
+      const waterStress = waterQ >= 75 ? 0.5 : waterQ < 50 ? 2.2 : 1;
+      if (!hasCuring && rng() < 0.00012 * diseaseRiskScale * waterStress * dtSimSeconds) {
         fish.disease = 'ich';
         events.push({
           type: 'disease',
           zone: fish.zone,
           x: fish.x,
           y: fish.y,
-          text: '⚠️ Caught Ich!',
+          text: 'Caught Ich!',
           color: '#fff59d',
         });
       } else if (
         !hasHealth &&
         fungalZones.has(fish.zone) &&
-        rng() < 0.008 * diseaseRiskScale * dtSimSeconds
+        rng() < 0.002 * diseaseRiskScale * dtSimSeconds
       ) {
         fish.disease = 'fungal';
         events.push({
@@ -551,13 +551,13 @@ export function stepSimulation(
           zone: fish.zone,
           x: fish.x,
           y: fish.y,
-          text: '⚠️ Fungal spread!',
+          text: 'Fungal spread!',
           color: '#ffcc80',
         });
       } else if (
         !hasHealth &&
-        waterQ < 50 &&
-        rng() < 0.00045 * diseaseRiskScale * dtSimSeconds
+        waterQ < 42 &&
+        rng() < 0.00014 * diseaseRiskScale * dtSimSeconds
       ) {
         fish.disease = 'fungal';
         events.push({
@@ -565,7 +565,7 @@ export function stepSimulation(
           zone: fish.zone,
           x: fish.x,
           y: fish.y,
-          text: '⚠️ Fungal infection!',
+          text: 'Fungal infection!',
           color: '#ffcc80',
         });
       }
@@ -619,7 +619,7 @@ export function stepSimulation(
           zone: targetDropZone,
           x: egg.x,
           y: egg.y,
-          text: `🥚 Laid ${babies.length} eggs!`,
+          text: `Laid ${babies.length} eggs!`,
           color: '#ffe082',
         });
       }
@@ -670,7 +670,7 @@ export function stepSimulation(
         zone: spawnZone,
         x: egg.x,
         y: egg.y,
-        text: `🐣 ${hatchedCount} fry hatched!`,
+        text: `${hatchedCount} fry hatched!`,
         color: '#80deea',
       });
     }
@@ -914,7 +914,7 @@ export function stepPhysics(
           zone: fish.zone,
           x: fish.x,
           y: fish.y,
-          text: seekFood.foodType === 'miracle' ? '✨ Yum!' : 'Nom!',
+          text: seekFood.foodType === 'miracle' ? 'Yum!' : 'Nom!',
           color: seekFood.foodType === 'miracle' ? '#ffe57f' : '#b2ff59',
         });
       } else {
@@ -1164,7 +1164,7 @@ export function applyHormoneToFish(
     state.supplies.growthHormone -= 1;
     fish.age = 22;
     fish.sellPrice = computeFishBaseValue(fish);
-    return { state, ok: true, message: '⚡ Instant growth! Fish matured to Adult.' };
+    return { state, ok: true, message: 'Instant growth! Fish matured to Adult.' };
   }
 
   // Fertility drops
@@ -1172,9 +1172,9 @@ export function applyHormoneToFish(
   fish.breedCooldown = 0;
   if (fish.pregnant) {
     fish.pregnancyTimer = 0.2;
-    return { state, ok: true, message: '💖 Eggs are dropping right now!' };
+    return { state, ok: true, message: 'Eggs are dropping right now!' };
   }
-  return { state, ok: true, message: '💖 Fertility boosted! Ready to breed immediately.' };
+  return { state, ok: true, message: 'Fertility boosted! Ready to breed immediately.' };
 }
 
 export function buySupplyItem(

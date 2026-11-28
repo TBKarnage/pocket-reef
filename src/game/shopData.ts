@@ -1,3 +1,4 @@
+import type { GameIconName } from '../components/GameIcon';
 import type { DecorationId, ResearchLevels } from './types';
 
 export interface SupplyItemDef {
@@ -12,7 +13,7 @@ export interface SupplyItemDef {
   name: string;
   price: number;
   packSize: number;
-  icon: string;
+  icon: GameIconName;
   category: 'food' | 'medicine' | 'hormone';
   description: string;
 }
@@ -23,7 +24,7 @@ export const SUPPLY_ITEMS: readonly SupplyItemDef[] = [
     name: 'Nutritious Flakes',
     price: 25,
     packSize: 20,
-    icon: '🌿',
+    icon: 'nutritiousFood',
     category: 'food',
     description: 'Relieves moderate hunger and restores +4 HP per flake.',
   },
@@ -32,7 +33,7 @@ export const SUPPLY_ITEMS: readonly SupplyItemDef[] = [
     name: 'Miracle Food',
     price: 70,
     packSize: 15,
-    icon: '✨',
+    icon: 'miracleFood',
     category: 'food',
     description: 'Fully fills hunger, restores +12 HP, and accelerates fry growth.',
   },
@@ -41,7 +42,7 @@ export const SUPPLY_ITEMS: readonly SupplyItemDef[] = [
     name: 'Ich Drops',
     price: 35,
     packSize: 1,
-    icon: '💧',
+    icon: 'ichMed',
     category: 'medicine',
     description: 'Cures white-spot Ich infection in the active tank and heals +15 HP.',
   },
@@ -50,7 +51,7 @@ export const SUPPLY_ITEMS: readonly SupplyItemDef[] = [
     name: 'Anti-Fungal Tonic',
     price: 50,
     packSize: 1,
-    icon: '🧪',
+    icon: 'fungalMed',
     category: 'medicine',
     description: 'Stops contagious Fungal patches in the active tank and heals +18 HP.',
   },
@@ -59,7 +60,7 @@ export const SUPPLY_ITEMS: readonly SupplyItemDef[] = [
     name: 'Bio-Cure Elixir',
     price: 85,
     packSize: 1,
-    icon: '🩺',
+    icon: 'bioCure',
     category: 'medicine',
     description: 'Cures all diseases in the tank, boosts water quality +25%, and heals +25 HP.',
   },
@@ -68,7 +69,7 @@ export const SUPPLY_ITEMS: readonly SupplyItemDef[] = [
     name: 'Growth Hormone',
     price: 60,
     packSize: 1,
-    icon: '⚡',
+    icon: 'growthHormone',
     category: 'hormone',
     description: 'Instantly matures a selected Baby/Fry straight into an Adult!',
   },
@@ -77,7 +78,7 @@ export const SUPPLY_ITEMS: readonly SupplyItemDef[] = [
     name: 'Fertility Drops',
     price: 55,
     packSize: 1,
-    icon: '💖',
+    icon: 'fertilityDrops',
     category: 'hormone',
     description: 'Resets breed cooldown & triggers instant egg laying for a pregnant fish.',
   },
@@ -202,7 +203,7 @@ export interface DecorationDef {
   id: DecorationId;
   name: string;
   cost: number;
-  icon: string;
+  icon: GameIconName;
   appealBonus: number;
   description: string;
 }
@@ -212,7 +213,7 @@ export const DECORATIONS_LIST: readonly DecorationDef[] = [
     id: 'kelp',
     name: 'Emerald Kelp Forest',
     cost: 90,
-    icon: '🌿',
+    icon: 'kelp',
     appealBonus: 1,
     description: 'Swaying underwater kelp that calms fish & boosts shop traffic.',
   },
@@ -220,7 +221,7 @@ export const DECORATIONS_LIST: readonly DecorationDef[] = [
     id: 'coral',
     name: 'Sunset Coral Arch',
     cost: 170,
-    icon: '🪸',
+    icon: 'coral',
     appealBonus: 2,
     description: 'Vibrant reef arch attracting curious collectors.',
   },
@@ -228,7 +229,7 @@ export const DECORATIONS_LIST: readonly DecorationDef[] = [
     id: 'castle',
     name: 'Sunken Castle',
     cost: 280,
-    icon: '🏰',
+    icon: 'castle',
     appealBonus: 3,
     description: 'Classic 2000s aquarium centerpiece with passive HP regen.',
   },
@@ -236,7 +237,7 @@ export const DECORATIONS_LIST: readonly DecorationDef[] = [
     id: 'chest',
     name: 'Bubbling Treasure Chest',
     cost: 420,
-    icon: '🧰',
+    icon: 'chest',
     appealBonus: 4,
     description: 'Opens periodically with bubbles & increases shop appeal.',
   },
@@ -244,7 +245,7 @@ export const DECORATIONS_LIST: readonly DecorationDef[] = [
     id: 'anemone',
     name: 'Glowing Star Anemone',
     cost: 650,
-    icon: '🌺',
+    icon: 'anemone',
     appealBonus: 5,
     description: 'Bioluminescent reef bloom that keeps fish happy & thriving.',
   },

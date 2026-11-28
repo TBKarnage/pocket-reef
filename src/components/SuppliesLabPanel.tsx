@@ -10,6 +10,7 @@ import {
   getMaxSurvivableTier,
 } from '../game/shopData';
 import type { DecorationId, GameState, ResearchLevels } from '../game/types';
+import { GameIcon } from './GameIcon';
 
 interface SuppliesLabPanelProps {
   state: GameState;
@@ -87,7 +88,9 @@ export const SuppliesLabPanel: React.FC<SuppliesLabPanelProps> = ({
               return (
                 <div key={item.id} className="shop-card">
                   <div className="shop-card-top">
-                    <span className="shop-icon">{item.icon}</span>
+                    <span className="shop-icon">
+                      <GameIcon name={item.icon} size={24} />
+                    </span>
                     <div className="shop-title-wrap">
                       <strong>{item.name}</strong>
                       <span className="owned-badge">Owned: {owned}</span>
@@ -108,7 +111,9 @@ export const SuppliesLabPanel: React.FC<SuppliesLabPanelProps> = ({
 
             <div className="shop-card accent">
               <div className="shop-card-top">
-                <span className="shop-icon">🐟</span>
+                <span className="shop-icon">
+                  <GameIcon name="fish" size={26} />
+                </span>
                 <div className="shop-title-wrap">
                   <strong>{freeRescue ? 'Free Rescue Fish' : 'Adopt Starter Adult'}</strong>
                   <span className="owned-badge">Tank 1</span>
@@ -190,7 +195,9 @@ export const SuppliesLabPanel: React.FC<SuppliesLabPanelProps> = ({
             <div className="shop-grid">
               <div className="shop-card">
                 <div className="shop-card-top">
-                  <span className="shop-icon">🐠</span>
+                  <span className="shop-icon">
+                    <GameIcon name="tropicalFish" size={24} />
+                  </span>
                   <div className="shop-title-wrap">
                     <strong>Main Tank 2 Expansion</strong>
                     <span className="owned-badge">
@@ -217,7 +224,9 @@ export const SuppliesLabPanel: React.FC<SuppliesLabPanelProps> = ({
 
               <div className="shop-card">
                 <div className="shop-card-top">
-                  <span className="shop-icon">🫧</span>
+                  <span className="shop-icon">
+                    <GameIcon name="bubbles" size={24} />
+                  </span>
                   <div className="shop-title-wrap">
                     <strong>Aeration &amp; Filtration</strong>
                     <span className="owned-badge">Lv {state.hardware.aeration}/3</span>
@@ -242,7 +251,9 @@ export const SuppliesLabPanel: React.FC<SuppliesLabPanelProps> = ({
 
               <div className="shop-card">
                 <div className="shop-card-top">
-                  <span className="shop-icon">☀️</span>
+                  <span className="shop-icon">
+                    <GameIcon name="heater" size={24} />
+                  </span>
                   <div className="shop-title-wrap">
                     <strong>Heater &amp; Reef Lighting</strong>
                     <span className="owned-badge">Lv {state.hardware.heater}/3</span>
@@ -273,7 +284,9 @@ export const SuppliesLabPanel: React.FC<SuppliesLabPanelProps> = ({
                 return (
                   <div key={deco.id} className="shop-card">
                     <div className="shop-card-top">
-                      <span className="shop-icon">{deco.icon}</span>
+                      <span className="shop-icon">
+                        <GameIcon name={deco.icon} size={24} />
+                      </span>
                       <div className="shop-title-wrap">
                         <strong>{deco.name}</strong>
                         <span className="owned-badge">+{deco.appealBonus} Appeal</span>

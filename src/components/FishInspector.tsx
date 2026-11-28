@@ -1,5 +1,5 @@
 import React from 'react';
-import { Heart, Sparkles, X, AlertTriangle, ArrowRightLeft, DollarSign, Trash2 } from 'lucide-react';
+import { Heart, Sparkles, X, AlertTriangle, ArrowRightLeft, DollarSign, Trash2, Zap } from 'lucide-react';
 import { computeFishBaseValue, evaluateCustomerOffer, getLifeStage } from '../game/genetics';
 import {
   getFin,
@@ -216,7 +216,7 @@ export const FishInspector: React.FC<FishInspectorProps> = ({
                   className="action-btn purple"
                   onClick={() => onUseHormone('growthHormone', fish.id)}
                 >
-                  ⚡ Grow ({state.supplies.growthHormone})
+                  <Zap size={12} /> Grow ({state.supplies.growthHormone})
                 </button>
               )}
 
@@ -226,7 +226,7 @@ export const FishInspector: React.FC<FishInspectorProps> = ({
                   className="action-btn pink"
                   onClick={() => onUseHormone('fertilityDrops', fish.id)}
                 >
-                  💖 Boost ({state.supplies.fertilityDrops})
+                  <Heart size={12} fill="currentColor" /> Boost ({state.supplies.fertilityDrops})
                 </button>
               )}
             </div>

@@ -1,5 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Droplets, Heart, Pill, Sparkles, Utensils } from 'lucide-react';
+import {
+  AlertTriangle,
+  Baby,
+  Coins,
+  Droplets,
+  Egg,
+  Heart,
+  Leaf,
+  Pill,
+  Sparkles,
+  Utensils,
+} from 'lucide-react';
 import {
   drawAquariumBackdrop,
   drawEggs,
@@ -166,7 +177,18 @@ export const TankCanvas: React.FC<TankCanvasProps> = ({
             if (breedableAdults >= 2) {
               ctx.fillStyle = '#ff80ab';
               ctx.textAlign = 'right';
-              ctx.fillText('💖 Breeding Pair', ix + iw - 8, iy + 10);
+              const label = 'Breeding Pair';
+              const lw = ctx.measureText(label).width;
+              const hx = ix + iw - 12 - lw - 6;
+              const hy = iy + 10.5;
+              ctx.save();
+              ctx.beginPath();
+              ctx.moveTo(hx, hy + 2.5);
+              ctx.bezierCurveTo(hx - 4.5, hy - 1.5, hx - 4.5, hy - 5, hx, hy - 2.2);
+              ctx.bezierCurveTo(hx + 4.5, hy - 5, hx + 4.5, hy - 1.5, hx, hy + 2.5);
+              ctx.fill();
+              ctx.restore();
+              ctx.fillText(label, ix + iw - 8, iy + 10);
             } else {
               ctx.fillStyle = 'rgba(224, 247, 250, 0.78)';
               ctx.textAlign = 'right';
@@ -367,7 +389,14 @@ export const TankCanvas: React.FC<TankCanvasProps> = ({
                 color: toast.color,
               }}
             >
-              {toast.text}
+              {toast.eventType === 'magic' && <Sparkles size={13} />}
+              {toast.eventType === 'breed' && <Heart size={12} fill="currentColor" />}
+              {toast.eventType === 'hatch' && <Baby size={13} />}
+              {toast.eventType === 'sale' && <Coins size={13} />}
+              {toast.eventType === 'disease' && <AlertTriangle size={13} />}
+              {toast.eventType === 'info' && toast.text.includes('egg') && <Egg size={13} />}
+              {toast.eventType === 'info' && toast.text.includes('Water') && <Droplets size={13} />}
+              <span>{toast.text}</span>
             </div>
           ))}
       </div>
@@ -440,7 +469,7 @@ export const TankCanvas: React.FC<TankCanvasProps> = ({
             disabled={s.supplies.nutritiousFood <= 0}
             title="Nutritious Flakes (+4 HP)"
           >
-            🌿 {s.supplies.nutritiousFood}
+            <Leaf size={11} color="#4ade80" /> {s.supplies.nutritiousFood}
           </button>
           <button
             type="button"
@@ -449,7 +478,7 @@ export const TankCanvas: React.FC<TankCanvasProps> = ({
             disabled={s.supplies.miracleFood <= 0}
             title="Miracle Food (Full + Grow)"
           >
-            <Sparkles size={11} /> {s.supplies.miracleFood}
+            <Sparkles size={11} color="#fde047" /> {s.supplies.miracleFood}
           </button>
         </div>
 
